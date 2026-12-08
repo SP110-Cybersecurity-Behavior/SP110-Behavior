@@ -1,0 +1,82 @@
+/* Adapted from the CS 4850 website tutorial. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #ffc425;
+  color: #231f20;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+#wrapper {
+  max-width: 1024px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  background: #fff;
+  box-shadow: 0 3px 8px #44340055;
+}
+header {
+  grid-column: 1 / -1;
+  padding: 18px 20px 14px;
+  background: #231f20;
+  color: #fff;
+  text-align: center;
+}
+.logo {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+}
+header p { margin: 9px 0 0; }
+nav {
+  grid-row: span 2;
+  padding: 20px 18px;
+  background: #55aa55;
+}
+nav p { margin: 0 0 10px; font-weight: bold; }
+nav ul, .team { margin: 0; padding: 0; list-style: none; }
+nav li + li { margin-top: 8px; }
+nav a {
+  display: block;
+  padding: 6px 0;
+  color: #141a14;
+  font-weight: bold;
+  text-underline-offset: 3px;
+}
+nav a:hover, nav a:focus-visible { color: #000; text-decoration-thickness: 2px; }
+.video-status { padding: 6px 0; font-weight: bold; }
+.video-status small { display: block; font-weight: normal; }
+main { padding: 22px 28px 16px; }
+.project-id { margin: 0 0 5px; font-weight: bold; }
+h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 1.95rem); line-height: 1.15; }
+h2 { margin: 20px 0 8px; font-size: 1.2rem; }
+.team { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.team li { text-align: center; }
+.team img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 5px;
+  object-fit: cover;
+  border: 1px solid #dedada;
+}
+.team strong { font-size: .95rem; }
+footer {
+  padding: 10px 20px;
+  font-size: .8rem;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+@media (max-width: 600px) {
+  body { padding: 8px; }
+  #wrapper { display: block; }
+  nav, main { padding: 14px 16px; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  nav li + li { margin-top: 0; }
+  .team { gap: 12px; }
+  .team img { width: 82px; height: 82px; }
+  .team strong { font-size: .8rem; }
+}
