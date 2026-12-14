@@ -16,6 +16,6 @@ These short commit IDs identify the original work in the private development rep
 
 - [Initial model and feature data](source-code/ml_starter/) and [combined extractor](source-code/tools/log-extractor/)
 - [Five-minute study report by Jia Liu](SP110-LinuxBehavior-FinalReport.pdf) and [presentation](https://youtu.be/WqUmsWKMFu8)
-- [Session study report by Pengyuan Sun](pengyuan/SP110-LinuxBehavior-FinalReport.pdf) and [V3.4 software](pengyuan/SP110-Final/)
+- [Session study report by Pengyuan Sun](pengyuan/SP110-LinuxBehavior-FinalReport.pdf) · [Presentation (9:10)](https://youtu.be/IskDKlnRl_8) · [V3.4 software](pengyuan/SP110-Final/)
 
 The first model scores five-minute windows. V3.4 scores completed SSH sessions for four scripted accounts. The two studies have different inputs and evaluation designs. Their alert counts are not directly comparable.

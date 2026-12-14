@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SP-110 · Linux activity detection</title>
   <meta name="description" content="Compare two real SSH sessions from a controlled Ubuntu experiment. Explore the decisions, final report and source code for the V3.4 session study.">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=34-video">
   <script src="replay.js" defer></script>
 </head>
 <body>
@@ -24,10 +24,14 @@
       <p class="author">SSH session study <span>V3.4</span></p>
       <p class="lede">Can two small changes make a familiar routine stand out? This model learns how each account works and flags unusual SSH sessions for review.</p>
       <div class="actions">
-        <a class="button" href="SP110-LinuxBehavior-FinalReport.pdf">Final report <small>PDF</small></a>
-        <a class="button secondary" href="SP110-Final/Start.html">Explore demo <span aria-hidden="true">→</span></a>
+        <a class="button video" href="https://youtu.be/IskDKlnRl_8" aria-label="Watch the V3.4 presentation on YouTube, 9 minutes 10 seconds"><span aria-hidden="true">▶</span> Watch video <small>9:10</small></a>
+        <a class="button report" href="SP110-LinuxBehavior-FinalReport.pdf">Final report <small>PDF</small></a>
       </div>
-      <div class="code"><a href="https://github.com/SP110-Cybersecurity-Behavior/SP110-Behavior/tree/main/pengyuan/SP110-Final">Source on GitHub <span aria-hidden="true">↗</span></a><a href="SP110-LinuxBehavior-SourceCode.zip" download>Download ZIP <span aria-hidden="true">↓</span></a></div>
+      <div class="code">
+        <a class="secondary" href="SP110-Final/Start.html">Explore demo <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/SP110-Cybersecurity-Behavior/SP110-Behavior/tree/main/pengyuan/SP110-Final">Source<span class="wide"> on GitHub</span> <span aria-hidden="true">↗</span></a>
+        <a href="SP110-LinuxBehavior-SourceCode.zip" download aria-label="Download the V3.4 source ZIP"><span class="wide">Download </span>ZIP <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
     <section class="lab" aria-labelledby="replay-title">
       <div class="row"><div class="tiny">SSH session replay</div><div class="shell">alice · Ubuntu</div></div>
