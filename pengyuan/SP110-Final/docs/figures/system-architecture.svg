@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+<title id="title">How the live session review works</title><desc id="description">Four exchanges between the Windows host and an Ubuntu virtual machine. A restricted SSH task pair produces logs. The VM normalizes a scoped capture in memory. Windows verifies and uploads it with the frozen model. The VM scores as an ordinary user and returns reports to Windows. A separate offline replay rebuilds profiles from saved observations.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="36" width="6" height="20" rx="2" fill="#006f69" stroke="none" stroke-width="1.5"/>
+<text x="72" y="53" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#006f69" text-anchor="start" letter-spacing="1.85" data-max="1400">SP-110   /   V3.4</text>
+<text x="1546" y="53" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#496374" text-anchor="end" letter-spacing="1.9" data-max="640">SYSTEM ARCHITECTURE    /    01</text>
+<text x="50" y="118" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="50" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="1490">How the live session review works</text>
+<text x="52" y="159" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="25" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="1490">The lab scores closed SSH sessions on demand. Repeating a selected pair adds no new cases to the evaluation.</text>
+<rect x="52" y="192" width="583" height="530" rx="14" fill="#edf3fa" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="192" width="583" height="76" rx="14" fill="#214e83" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="237" width="583" height="31" rx="0" fill="#214e83" stroke="none" stroke-width="1.5"/>
+<g transform="translate(75 211) scale(1.15625)">
+<path d="M3 4h26v18H3z M16 22v6M10 28h12 M8 10l4 3-4 3M16 16h6" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="129" y="241" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="31" fill="#ffffff" text-anchor="start" letter-spacing="0" data-max="286">Windows host</text>
+<text x="614" y="238" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="18" fill="#ffffff" text-anchor="end" letter-spacing="1.3" data-max="220">CONTROLLER</text>
+<path d="M74 381h539" fill="none" stroke="#c1d4e6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M74 494h539" fill="none" stroke="#c1d4e6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M74 607h539" fill="none" stroke="#c1d4e6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="965" y="192" width="583" height="530" rx="14" fill="#e8f6f2" stroke="none" stroke-width="1.5"/>
+<rect x="965" y="192" width="583" height="76" rx="14" fill="#006f69" stroke="none" stroke-width="1.5"/>
+<rect x="965" y="237" width="583" height="31" rx="0" fill="#006f69" stroke="none" stroke-width="1.5"/>
+<g transform="translate(988 211) scale(1.15625)">
+<path d="M3 4h26v10H3zM3 18h26v10H3zM8 9h1m4 0h1M8 23h1m4 0h1" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1042" y="241" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="31" fill="#ffffff" text-anchor="start" letter-spacing="0" data-max="286">Ubuntu VM</text>
+<text x="1527" y="238" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="18" fill="#ffffff" text-anchor="end" letter-spacing="1.3" data-max="220">LAB ENVIRONMENT</text>
+<path d="M987 381h539" fill="none" stroke="#bfded8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M987 494h539" fill="none" stroke="#bfded8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M987 607h539" fill="none" stroke="#bfded8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<text x="800" y="238" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#496374" text-anchor="middle" letter-spacing="2" data-max="265">SSH  /  SFTP</text>
+<g transform="translate(73 290) scale(1.15625)">
+<path d="M5 4h22v24H5zM5 10h22M10 15l4 3-4 3M17 22h5" fill="none" stroke="#214e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="127" y="300" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Start a paired run</text>
+<text x="127" y="333" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Select a routine task and a version</text>
+<text x="127" y="364" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">with two benign changes.</text>
+<g transform="translate(986 290) scale(1.15625)">
+<path d="M8 7H4v21h23V7h-4M11 4h10v6H11zM9 16l2 2 3-4M17 16h5M9 23l2 2 3-4M17 23h5" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1040" y="300" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Run the two tasks</text>
+<text x="1040" y="333" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Use a temporary SSH key restricted</text>
+<text x="1040" y="364" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">to the lab command for alice.</text>
+<text x="800" y="307" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#214e83" text-anchor="middle" letter-spacing="0" data-max="295">01  ·  Restricted SSH</text>
+<path d="M656 327H938" fill="none" stroke="#214e83" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M944 327 l-16 -8 v16 Z" fill="#214e83"/>
+<text x="800" y="359" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#354e61" text-anchor="middle" letter-spacing="0" data-max="294">Two fresh sessions</text>
+<g transform="translate(73 403) scale(1.15625)">
+<path d="M16 3L5 7v8c0 6 4 11 11 14 7-3 11-8 11-14V7zM10 16l4 4 8-9" fill="none" stroke="#214e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="127" y="413" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Verify the capture</text>
+<text x="127" y="446" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Check session IDs, operations and</text>
+<text x="127" y="477" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">coverage against task records.</text>
+<g transform="translate(986 403) scale(1.15625)">
+<path d="M6 3h13l7 7v19H6zM19 3v8h7M11 16h10M11 21h10M11 26h6" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1040" y="413" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Read auth.log and audit.log</text>
+<text x="1040" y="446" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Include relevant rotated logs. Strip</text>
+<text x="1040" y="477" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">literal arguments in VM memory.</text>
+<text x="800" y="420" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#006f69" text-anchor="middle" letter-spacing="0" data-max="295">02  ·  Reduced capture</text>
+<path d="M944 440H662" fill="none" stroke="#006f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M656 440 l16 -8 v16 Z" fill="#006f69"/>
+<text x="800" y="472" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#354e61" text-anchor="middle" letter-spacing="0" data-max="294">capture.json</text>
+<g transform="translate(73 516) scale(1.15625)">
+<path d="M5 14h22v15H5zM9 14V9a7 7 0 0 1 14 0v5M16 20v4" fill="none" stroke="#214e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="127" y="526" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Send the scoring inputs</text>
+<text x="127" y="559" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Upload the verified capture, scoring</text>
+<text x="127" y="590" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">code and frozen V3.4 profile.</text>
+<g transform="translate(986 516) scale(1.15625)">
+<path d="M3 26h26M7 20v-6M13 20V8M19 20v-4M25 20V4M3 11h5M13 11h5M23 11h6" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1040" y="526" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Score as a regular user</text>
+<text x="1040" y="559" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Run score --capture with the fixed</text>
+<text x="1040" y="590" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">threshold for this account.</text>
+<text x="800" y="533" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#214e83" text-anchor="middle" letter-spacing="0" data-max="295">03  ·  Scoring inputs</text>
+<path d="M656 553H938" fill="none" stroke="#214e83" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M944 553 l-16 -8 v16 Z" fill="#214e83"/>
+<text x="800" y="585" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#354e61" text-anchor="middle" letter-spacing="0" data-max="294">No retraining</text>
+<g transform="translate(73 629) scale(1.15625)">
+<path d="M3 4h26v24H3zM3 11h26M8 7.5h.2 M8 23v-4M13 23v-8M18 23v-6M23 23v-9" fill="none" stroke="#214e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="127" y="639" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Review the local report</text>
+<text x="127" y="672" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Verify file hashes and scores, then</text>
+<text x="127" y="703" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">open index.html in the browser.</text>
+<g transform="translate(986 629) scale(1.15625)">
+<path d="M5 6h13l8 8v3M18 6v8h8M5 6v20h8M17 23h12M23 17l6 6-6 6" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1040" y="639" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="493">Export the results</text>
+<text x="1040" y="672" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">Write the session report, decisions,</text>
+<text x="1040" y="703" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="493">ordered operations and manifest.</text>
+<text x="800" y="646" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#006f69" text-anchor="middle" letter-spacing="0" data-max="295">04  ·  Result files</text>
+<path d="M944 666H662" fill="none" stroke="#006f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M656 666 l16 -8 v16 Z" fill="#006f69"/>
+<text x="800" y="698" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#354e61" text-anchor="middle" letter-spacing="0" data-max="294">HTML · CSV · JSON</text>
+<rect x="52" y="751" width="1496" height="113" rx="13" fill="#122e46" stroke="none" stroke-width="1.5"/>
+<g transform="translate(80 786) scale(1.34375)">
+<path d="M6 12a11 11 0 1 1 1 11M6 5v7h7M14 11l7 5-7 5z" fill="none" stroke="#67e1c9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="144" y="800" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="27" fill="#ffffff" text-anchor="start" letter-spacing="0" data-max="235">Offline replay</text>
+<text x="144" y="833" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d6e5ed" text-anchor="start" letter-spacing="0" data-max="230">No VM required</text>
+<path d="M381 774v66" fill="none" stroke="#496479" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="535" y="801" font-family="Consolas, Liberation Mono, monospace" font-weight="600" font-size="25" fill="#67e1c9" text-anchor="middle" letter-spacing="0" data-max="245">sample.json</text>
+<text x="535" y="832" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="260">Saved observations</text>
+<path d="M685 809H746" fill="none" stroke="#67e1c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M752 809 l-16 -8 v16 Z" fill="#67e1c9"/>
+<text x="953" y="801" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="370">Rebuild the profiles</text>
+<text x="953" y="832" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d6e5ed" text-anchor="middle" letter-spacing="0" data-max="380">Reuse the original data splits</text>
+<path d="M1154 809H1211" fill="none" stroke="#67e1c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1217 809 l-16 -8 v16 Z" fill="#67e1c9"/>
+<text x="1375" y="801" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="296">Review holdouts</text>
+<text x="1375" y="832" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d6e5ed" text-anchor="middle" letter-spacing="0" data-max="295">Local dashboards</text>
+</svg>

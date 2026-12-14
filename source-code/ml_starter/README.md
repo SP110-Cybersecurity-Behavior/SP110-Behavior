@@ -1,6 +1,6 @@
 # Linux Activity Model Demo
 
-I built this demo to look for unusual activity in Linux logs. It uses the original dataset that Najii Cox and Pengyuan Sun helped provide. You can run it on a Mac with the CSV in this folder.
+This prototype ranks five-minute windows of Linux activity. Najii Cox collected authentication data, Jia Liu trained the Isolation Forest, and Pengyuan Sun collected and processed Linux activity histories. You can run it on a Mac with the CSV in this folder.
 
 ## Run it on a Mac
 
@@ -18,9 +18,9 @@ You need an internet connection to install the packages. Each run replaces the f
 ## How it works
 
 1. The script reads `data/linux_features.csv`. It checks for missing columns, blank values, duplicate times, and invalid counts. It also checks that the times line up with five-minute boundaries.
-2. The model uses four counts from each window. They are failed logins, sudo activity, sessions opened, and total events. I kept windows with the same counts because they happened at different times. I left gaps in the data as they were.
-3. I used Isolation Forest with 100 trees, a random seed of 42, and the default threshold. I used the same windows to train the model and get the scores for the demo.
-4. The script saves the scores and review flags. I use the timestamp to find a flagged window in the input CSV.
+2. The model uses four counts from each window. They are failed logins, sudo activity, sessions opened, and total events. Windows with identical counts remain separate when their timestamps differ. Time gaps remain in the data.
+3. The Isolation Forest uses 100 trees, a random seed of 42 and the default threshold. It scores the same windows used for training.
+4. The script saves the scores and review flags. Use the timestamp to find a flagged window in the input CSV.
 
 ## What to open after the run
 
@@ -31,8 +31,8 @@ You need an internet connection to install the packages. Each run replaces the f
 | `outputs/data_quality_summary.json` | A summary of the data and the run. |
 | `outputs/isolation_forest_demo.joblib` | The saved model and feature list. Only load joblib files from a source you trust. |
 
-A lower score means the activity looks more unusual to the model. A prediction of `-1` flags the window for review. A prediction of `+1` leaves it unflagged. I ran the demo on 38 windows. There were 11 different combinations of counts, and the model flagged 12 windows.
+A lower score means the activity looks more unusual to the model. A prediction of `-1` flags the window for review. A prediction of `+1` leaves it unflagged. The demo included 38 windows. There were 11 different combinations of counts, and the model flagged 12 windows.
 
-## What I would do next
+## Further testing
 
-The data covers two dates. There are no usernames or labels in the CSV. The most common set of counts appears in 24 windows. I would collect activity from more days and users. Then I would use a separate set of labeled windows to check how often the model misses unusual activity or flags normal activity.
+The data covers two dates. There are no usernames or labels in the CSV. The most common set of counts appears in 24 windows. Future tests should include more days and users. A separate set of labeled windows would show how often the model misses changes or flags normal activity.

@@ -1,12 +1,12 @@
 # SP-110 · Behavior-Based Anomaly Detection in Linux User Activity Logs
 
-CS 4850 · Fall 2026 · White Team
+CS 4850 · Fall 2026
 
 ## What the project does
 
-I used an Isolation Forest model to look for unusual activity in Linux logs. The model reads a CSV. Each row has the activity counts for five minutes. The model scores each window and flags some for review.
+An Isolation Forest scores five-minute windows of Linux activity. Each row in the CSV contains activity counts for one window.
 
-Najii Cox and Pengyuan Sun helped provide the original dataset. I used that dataset for the demo.
+Najii Cox collected authentication data and wrote documentation. Jia Liu trained the initial model and wrote documentation. Pengyuan Sun collected and processed Linux activity histories.
 
 ## Run the model demo
 
@@ -21,7 +21,7 @@ python ml_starter/run_pipeline.py --input ml_starter/data/linux_features.csv --o
 
 Open `results/demo/ranked_for_review.csv`. The rows with the lowest scores appear first. Pick a row that is flagged for review. Use its timestamp to find the same row in `ml_starter/data/linux_features.csv`.
 
-I ran the demo on 38 windows. There were 11 different combinations of activity counts. The model flagged 12 windows for review. I used the same data to train the model and get these scores. I also tried six synthetic examples in a separate test. Those results are in the final report.
+The 38 windows contained 11 distinct combinations of activity counts. The model flagged 12 windows for review on the data used to train it. The five-minute study report also describes a separate test with six synthetic examples.
 
 ## Run the log extractor tests
 

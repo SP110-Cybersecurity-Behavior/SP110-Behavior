@@ -1,0 +1,4 @@
+# Preserve the bytes verified by the offline package, including CSV and example logs.
+/pengyuan/SP110-Final/** -text
+/pengyuan/*.zip binary
+/pengyuan/*.pdf binary

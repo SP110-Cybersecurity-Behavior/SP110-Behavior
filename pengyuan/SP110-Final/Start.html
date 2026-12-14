@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SP-110 · Linux user activity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#122b42;background:#f3f6f9}a{color:#145c91;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #e9aa49;outline-offset:4px}header{background:#102b42;color:white}.wrap{width:min(1100px,92%);margin:auto}header .wrap,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header .wrap{padding:17px 0}header a{font-size:14px;color:#e8f6ff}header strong{letter-spacing:.06em}header span{color:#9bd9d3;margin-left:12px}main{padding:28px 0 44px}.label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#50657a}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.16;letter-spacing:-.03em;margin:8px 0 12px}h2{font-size:23px;line-height:1.3;letter-spacing:-.02em}p{max-width:82ch;color:#425a70}section,.fig{background:white;border:1px solid #d6e1ea;border-radius:14px}section{margin:23px 0;padding:24px 28px}.btn{display:inline-block;background:#145588;color:white;padding:10px 16px;border-radius:7px;text-decoration:none;font-weight:600;font-size:14px}.btn:hover{background:#0d395d}.chart{padding:42px 0 22px;display:grid;row-gap:16px}.plot{display:grid;grid-template-columns:168px 1fr 72px;gap:20px;align-items:center}.track{height:20px;position:relative;background:#edf2f7;border-radius:3px}.track div{height:100%;border-radius:3px;background:currentColor}.track:after{content:"";position:absolute;height:calc(100% + 16px);left:68.1638%;top:-8px;border-left:2px dashed #102b42}.track small{color:#122b42;position:absolute;left:68.1638%;top:-35px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600}.plot b{font-size:21px;text-align:right}.normal{color:#047568}.alert{color:#b8431f}.plot span{font-size:14px;font-weight:700}.plot em{font-style:normal;color:#52697c;font-weight:400;margin-left:8px}summary{cursor:pointer;font-weight:600;color:#145c91;font-size:15px}details{margin-top:16px;border-top:1px solid #dee6ec;padding-top:12px}table{border-collapse:collapse;font-size:14px;width:100%;margin-top:12px}td,th{text-align:left;padding:6px 10px;border-bottom:1px solid #e3eaf0}td:not(:first-child){font:14px/1.45 Consolas,monospace}.changed{background:#fff3e5;color:#7b3505}.hint{font-size:14px;margin-top:10px} .band{margin:20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{padding-left:14px;border-left:3px solid #b7d3e7}.metric strong{font-size:28px;display:block;letter-spacing:-.03em}.metric span{font-size:14px;color:#50657a}.warn{padding:12px 16px;border-left:3px solid #c56c28;background:#fff6ec;color:#71390d;margin:16px 0;font-size:15px}.links{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:12px;font-size:15px}.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}.fig{padding:12px;display:block}.fig img{width:100%;height:auto;display:block;margin-bottom:8px}.fig span{margin-left:6px;font-weight:600;font-size:14px}footer{color:#50657a;font-size:14px;margin-top:22px}code{font-size:.95em} @media(max-width:710px){nav{gap:13px}header .wrap{gap:9px}section{padding:18px}main{padding-top:20px}.plot{grid-template-columns:1fr 58px;gap:4px 10px}.plot span{grid-column:1/-1}.plot b{font-size:17px}.track{height:16px}.track small{top:-53px;left:64%;font-size:12px}.chart{padding-top:32px}.band{grid-template-columns:1fr 1fr}.metric{padding-left:10px}.metric strong{font-size:24px}.figs{grid-template-columns:1fr}td,th{padding:6px 4px}td:not(:first-child){font-size:12px;overflow-wrap:anywhere}h2{font-size:21px}p{font-size:15px}.btn{width:100%;text-align:center}.row{gap:12px}header span{font-size:13px}.links{gap:12px}}@media print{header,.btn{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>SP-110 <span>CS 4850 · FALL 2026</span></strong><nav aria-label="Review"><a href="Live/index.html">VM example</a><a href="Results/acceptance.html">Evaluation</a><a href="Results/index.html">Sessions</a><a href="#design">Design</a></nav></div></header>
+<main class="wrap">
+<div class="label">V3.4 &nbsp; / &nbsp; Offline review &nbsp; / &nbsp; December 13, 2026</div>
+<h1>Linux user activity anomaly detection</h1>
+<p>How much can two changes in routine affect a session score? Compare two tasks by the same account, then check how the detector performed across all four accounts.</p>
+<section aria-labelledby="pair">
+<div class="row"><div><div class="label">Selected VM demonstration &nbsp; / &nbsp; alice</div><h2 id="pair">Same file, 11 commands, two changes</h2></div><a class="btn" href="Live/index.html">Inspect both sessions →</a></div>
+<div class="chart" role="img" aria-label="Scores on a scale from 0 to 3. Session 10868 scored 0.6912, below the 2.0449 threshold. Session 10870 scored 2.7000, above the threshold.">
+<div class="plot normal"><span>Normal <em>SSH 10868</em></span><div class="track"><small>Threshold 2.0449</small><div style="width:23.0415%"></div></div><b>0.6912</b></div>
+<div class="plot alert"><span>Alert <em>SSH 10870</em></span><div class="track"><div style="width:90%"></div></div><b>2.7000</b></div>
+</div>
+<p>Both sessions used <code>wc -c</code>. Replacing a Git hash and an awk validation with a file read and a line count reduced the number of characteristic steps from three to one. That shortfall accounts for the entire score difference.</p>
+<details><summary>Compare the 11 operations</summary>
+<table><thead><tr><th>Step</th><th>Normal · 10868</th><th>Alert · 10870</th></tr></thead><tbody>
+<tr><td>1</td><td>tail</td><td>tail</td></tr>
+<tr><td>2</td><td>head</td><td>head</td></tr>
+<tr><td>3</td><td>cat.read</td><td>cat.read</td></tr>
+<tr><td>4</td><td>wc.bytes</td><td>wc.bytes</td></tr>
+<tr class="changed"><td>5</td><td>git.object</td><td>cat.read</td></tr>
+<tr><td>6</td><td>cut.fields.1</td><td>cut.fields.1</td></tr>
+<tr><td>7</td><td>tail</td><td>tail</td></tr>
+<tr><td>8</td><td>stat.metadata</td><td>stat.metadata</td></tr>
+<tr class="changed"><td>9</td><td>awk.validate</td><td>wc.lines</td></tr>
+<tr><td>10</td><td>wc.lines</td><td>wc.lines</td></tr>
+<tr><td>11</td><td>cut.fields.3</td><td>cut.fields.3</td></tr>
+</tbody></table>
+<p class="hint">This selected pair was executed on Ubuntu after the evaluation. Both tasks were harmless. The detector scored each completed session after logout. <a href="Live/operations.csv">Operation data</a></p></details>
+</section>
+<section aria-labelledby="test">
+<div class="row"><div><div class="label">Held-out evaluation &nbsp; / &nbsp; 192 matched pairs</div><h2 id="test">384 sessions across four scripted accounts</h2></div><a class="btn" href="Results/acceptance.html">Compare three models →</a></div>
+<div class="band"><div class="metric"><strong>90.625%</strong><span>Balanced accuracy</span></div><div class="metric"><strong>171 / 192</strong><span>Changes detected</span></div><div class="metric"><strong>15 / 192</strong><span>False alerts</span></div><div class="metric"><strong>21 / 192</strong><span>Missed changes</span></div></div>
+<div class="warn"><strong>One of ten criteria remains open.</strong> Of 96 normal sessions with a byte count, 10 raised an alert (10.42%). The limit was 10%.</div>
+<p>In the session explorer, try <b>10305</b> for a false alert or <b>10321</b> for a missed change. Both batches ran within minutes on one VM. Long-term stability on real users remains unverified.</p>
+<div class="links"><a href="Results/index.html">Explore 384 sessions</a><a href="Results/predictions.csv">View predictions</a><a href="Guide.html#test">Read the test record</a></div>
+</section>
+<h2 id="design">How the system works</h2>
+<div class="figs">
+<a class="fig" href="docs/figures/system-architecture.svg"><img alt="Host and guest exchanges during a live SSH task" src="docs/figures/system-architecture.svg"><span>System architecture ↗</span></a>
+<a class="fig" href="docs/figures/data-flow.svg"><img alt="Stages from system logs to a scored session" src="docs/figures/data-flow.svg"><span>Data flow and scoring ↗</span></a>
+</div>
+<footer>Open the README for setup and offline replay. The portable archive contains reduced evidence. It makes no connection to the VM.
+<div class="links"><a href="Guide.html#run">README</a><a href="Guide.html#pair">Demonstration</a><a href="Guide.html#requirements">Requirements</a><a href="Guide.html#inventory">Code inventory</a><a href="Guide.html#hours">Effort</a></div></footer>
+</main></body></html>

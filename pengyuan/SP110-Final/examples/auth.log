@@ -1,0 +1,24 @@
+2026-12-13T12:00:00+00:00 example sshd[10000]: Accepted publickey for charlie from 192.0.2.1 port 50001 ssh2
+2026-12-13T12:00:01+00:00 example sshd[10000]: pam_unix(sshd:session): session opened for user charlie(uid=1005) by (uid=0)
+2026-12-13T12:00:50+00:00 example sshd[10000]: pam_unix(sshd:session): session closed for user charlie
+2026-12-13T12:01:00+00:00 example sshd[10100]: Accepted publickey for alice from 192.0.2.1 port 50002 ssh2
+2026-12-13T12:01:01+00:00 example sshd[10100]: pam_unix(sshd:session): session opened for user alice(uid=1003) by (uid=0)
+2026-12-13T12:01:50+00:00 example sshd[10100]: pam_unix(sshd:session): session closed for user alice
+2026-12-13T12:02:00+00:00 example sshd[10200]: Accepted publickey for david from 192.0.2.1 port 50003 ssh2
+2026-12-13T12:02:01+00:00 example sshd[10200]: pam_unix(sshd:session): session opened for user david(uid=1006) by (uid=0)
+2026-12-13T12:02:50+00:00 example sshd[10200]: pam_unix(sshd:session): session closed for user david
+2026-12-13T12:03:00+00:00 example sshd[10300]: Accepted publickey for bob from 192.0.2.1 port 50004 ssh2
+2026-12-13T12:03:01+00:00 example sshd[10300]: pam_unix(sshd:session): session opened for user bob(uid=1004) by (uid=0)
+2026-12-13T12:03:50+00:00 example sshd[10300]: pam_unix(sshd:session): session closed for user bob
+2026-12-13T12:04:00+00:00 example sshd[10400]: Accepted publickey for alice from 192.0.2.1 port 50005 ssh2
+2026-12-13T12:04:01+00:00 example sshd[10400]: pam_unix(sshd:session): session opened for user alice(uid=1003) by (uid=0)
+2026-12-13T12:04:50+00:00 example sshd[10400]: pam_unix(sshd:session): session closed for user alice
+2026-12-13T12:05:00+00:00 example sshd[10500]: Accepted publickey for bob from 192.0.2.1 port 50006 ssh2
+2026-12-13T12:05:01+00:00 example sshd[10500]: pam_unix(sshd:session): session opened for user bob(uid=1004) by (uid=0)
+2026-12-13T12:05:50+00:00 example sshd[10500]: pam_unix(sshd:session): session closed for user bob
+2026-12-13T12:06:00+00:00 example sshd[10600]: Accepted publickey for david from 192.0.2.1 port 50007 ssh2
+2026-12-13T12:06:01+00:00 example sshd[10600]: pam_unix(sshd:session): session opened for user david(uid=1006) by (uid=0)
+2026-12-13T12:06:50+00:00 example sshd[10600]: pam_unix(sshd:session): session closed for user david
+2026-12-13T12:07:00+00:00 example sshd[10700]: Accepted publickey for charlie from 192.0.2.1 port 50008 ssh2
+2026-12-13T12:07:01+00:00 example sshd[10700]: pam_unix(sshd:session): session opened for user charlie(uid=1005) by (uid=0)
+2026-12-13T12:07:50+00:00 example sshd[10700]: pam_unix(sshd:session): session closed for user charlie

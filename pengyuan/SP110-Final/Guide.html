@@ -1,0 +1,563 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SP-110 · Technical guide</title><style>body{margin:0;background:#f3f6f9;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:#122b42}main{max-width:990px;margin:auto;padding:22px 3vw}nav{display:flex;flex-wrap:wrap;gap:9px 18px;margin:18px 0;font-weight:600}h1,h2,h3{line-height:1.23}h1{font-size:clamp(23px,4vw,31px);margin:0 0 16px}h2{font-size:22px;margin:30px 0 12px}article{background:#fff;margin:22px 0;padding:clamp(16px,4vw,36px);border:1px solid #d6e1ea;border-radius:12px;overflow-wrap:anywhere}a{color:#135788;text-underline-offset:3px}.wrap,pre{overflow:auto;max-width:100%}pre{background:#102b42;color:#eff6ff;padding:14px 0;border-radius:8px}pre code{display:block;padding:0 15px;font-size:14px}code{font-size:.92em}table{border-collapse:collapse;min-width:550px;font-size:15px}td,th{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #dae2ea}th{background:#e9f1f8}tr:nth-child(even){background:#f6f9fb}td:first-child{min-width:112px}@media print{body{background:white}article{break-before:page;border:none;padding:0}.wrap,pre{overflow:visible}pre{white-space:pre-wrap;color:#122b42}} </style></head><body><main id="top"><a href="Start.html">← SP-110 overview</a><nav><a href="#run">Run</a><a href="#pair">Demonstration</a><a href="#test">Evaluation</a><a href="#requirements">Requirements</a><a href="#inventory">Inventory</a><a href="#hours">Effort</a><a href="#figures">Figures</a></nav><article id="run"><h1>SP-110 | Linux user activity anomaly detection</h1>
+<p><strong>CS 4850 · Fall 2026 · V3.4 technical review</strong><br>Open <a href="Start.html">Start.html</a> after extracting the full archive. It runs offline and includes the two-session demonstration, the error analysis and diagrams.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>See a worked example</td>
+<td>Compare <a href="Live/index.html">two completed SSH sessions</a> with the <a href="#pair">demonstration guide</a>.</td>
+</tr>
+<tr>
+<td>Check the download</td>
+<td>Run <code>python -B -S verify_package.py</code> in the extracted folder. The manifest checks file integrity, not authorship.</td>
+</tr>
+<tr>
+<td>Rebuild and evaluate</td>
+<td>Follow the replay steps below. Two batches of 192 test sessions form the primary evaluation.</td>
+</tr>
+<tr>
+<td>Understand the design</td>
+<td><a href="docs/figures/system-architecture.svg">System architecture</a> and <a href="docs/figures/data-flow.svg">data flow</a></td>
+</tr>
+<tr>
+<td>Review evidence and gaps</td>
+<td><a href="#test">Test record</a>, <a href="#requirements">requirements</a>, <a href="#inventory">inventory</a> and <a href="#hours">effort</a></td>
+</tr>
+</tbody></table></div>
+<p>This is a completed-session detector for four scripted accounts. The learned profile replaces an earlier Isolation Forest design. The original five-minute aggregation and authentication counts are outside this model. Training and scoring use the standard library. The private host launcher, VM access details and unfiltered system logs are excluded. Only use logs that you are authorized to process.</p>
+<h2>V3.4 evaluation</h2>
+<p>Start with <a href="Results/acceptance.html">Model acceptance</a> and <a href="Results/index.html">Session explorer</a>. Open the files locally after extracting the entire ZIP. The dashboard is offline. This version passed <strong>9 of 10</strong> predefined evaluation checks. Keep the previous version available for comparison.</p>
+<h2>Run the demo</h2>
+<p>Double-click <strong>Demo.cmd</strong> on Windows, or run the following command here. Use <code>python3</code> on Ubuntu. The application uses Python 3.11+ and the standard library.</p>
+<pre><code class="language-text">python -B -S sp110.py demo --open
+python -B -S test_system.py
+</code></pre>
+<p>Omit <code>--open</code> on a headless host. Each demo rebuilds the profiles from reduced observations of actual commands, scores the same holdouts, then writes a fresh directory under <code>runs/</code>. Choose a new name with <code>--out review</code>. Existing runs are protected. No server, account changes or network access are required. A failed model acceptance criterion appears in the results. Software tests check that the report represents that failure correctly.</p>
+<h2>Inspect the results</h2>
+<ol>
+<li>In <strong>Model acceptance</strong>, switch the baseline from the previous frozen profile to V3.3 retrained on the same new data. Compare both batches and individual accounts. Expand the checks.</li>
+<li>Open the session explorer. Search for <strong>10300</strong>, a normal byte-count session cleared by V3.4. Inspect <strong>10308</strong>, a two-step change that both earlier models missed. Compare false alert <strong>10305</strong> and missed change <strong>10321</strong>. The explanation separates evidence in the highlighted window from the shortfall in characteristic activity.</li>
+<li>Review <a href="Results/predictions.csv">predictions.csv</a> for all three models. The 1,152 predictions represent 384 sessions. Group IDs link matched normal and changed tasks. See <a href="Results/report.json">report.json</a> for the complete V3.4 decisions, <a href="Results/model.json">model.json</a> for the fitted parameters and <a href="Results/operations.csv">operations.csv</a> for ordered program and operation categories.</li>
+</ol>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th align="right">Normal alerts</th>
+<th align="right">Normal alerts with a byte count</th>
+<th align="right">Two-step misses</th>
+<th align="right">Balanced accuracy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V3.3 frozen</td>
+<td align="right">104/192</td>
+<td align="right">81/96</td>
+<td align="right">23/192</td>
+<td align="right">66.93%</td>
+</tr>
+<tr>
+<td>V3.3 retrained</td>
+<td align="right">31/192</td>
+<td align="right">18/96</td>
+<td align="right">34/192</td>
+<td align="right">83.07%</td>
+</tr>
+<tr>
+<td>V3.4</td>
+<td align="right">15/192</td>
+<td align="right">10/96</td>
+<td align="right">21/192</td>
+<td align="right">90.625%</td>
+</tr>
+</tbody></table></div>
+<p>The 10.42% false alert rate on normal sessions containing a byte count exceeded the 10% limit. In 64 separate pairs, switching only the option from <code>wc -l</code> to <code>wc -c</code> changed 37 frozen-model decisions and zero V3.4 scores or decisions. The retrained V3.3 model also had zero decision changes. All three models used the same observed pairs. The additional diagnostic does not change the primary result.</p>
+<p>The two independent test batches used the same four scripted accounts on one Ubuntu VM within minutes. The second batch included a different routine. False alert rates changed from 10.42% to 5.21%, and miss rates from 7.29% to 14.58%. The change in balanced accuracy was −1.04 percentage points. In the earlier 512-session confirmation set, V3.4 missed eight fewer changes but produced 15 more false alerts than frozen V3.3. Review <a href="transfer.json">transfer.json</a> and <a href="diagnostics.json">diagnostics.json</a> for these separate replays, paired statistics and the byte-count experiment. The older midnight data were known during design. Long-term performance on real users remains unverified.</p>
+<h2>Scoring</h2>
+<p>The unit is a completed SSH audit session. All four accounts have 96 normal training and 48 normal calibration sessions, with byte counting in half of each set. Each training session contributes at most one occurrence per operation to the account prevalence estimate. The model uses smoothed session frequency, program operations and their order. It excludes filenames, literal arguments, time, speed, file event counts and experimental labels. The 192 independent normal calibration sessions set per-account thresholds. The cutoff is the 44th of 48 ordered scores. Equality does not trigger an alert.</p>
+<ul>
+<li><strong>Local evidence</strong> uses the strongest two unusual steps in each consecutive six-step window. An operation must be uncommon for the account and sufficiently prevalent for a peer. Each step contributes at most 1.4. Multiple invocations of one tool may contribute. The maximum window is retained.</li>
+<li><strong>Characteristic activity</strong> counts operations that are common for this account and at least twice as prevalent as for the strongest peer. The lower tail of the training count distribution determines the shortfall penalty, capped at 2.7. The final score adds this penalty to the window score. A short or unusually generic session can trigger a false positive.</li>
+<li>The cap and shortfall weight were selected on training sessions only using four internal folds and in-memory substitutions. The real holdouts were collected after locking parameters. No test cases or labels participate in scoring. All changes are benign, scripted substitutions. An alert requests review and cannot establish malicious intent.</li>
+</ul>
+<h2>Process authorized logs</h2>
+<p>These eight synthetic examples test the parser separately. They do not count toward evaluation.</p>
+<pre><code class="language-text">python -B -S sp110.py logs --model Results/model.json --auth examples/auth.log --audit examples/audit.log --out examples-run
+python -B -S sp110.py collect --model Results/model.json --auth examples/auth.log --audit examples/audit.log --scope examples/scope.json --out capture.json
+python -B -S sp110.py score --model Results/model.json --capture capture.json --out capture-run
+</code></pre>
+<p>Use complete text slices from one host and one boot, with the proper account and UID mapping. The parser expects ISO timestamps, SSH acceptance, PAM session open and close, and matching x86-64 SYSCALL and EXECVE events with the lab audit keys <code>sp110_exec</code> and <code>sp110_file</code>. Supply uncompressed rotations oldest first to <code>collect</code>, plus the audit session numbers, source ports and UTC limits shown in the example scope. Check audit loss and coverage separately. It accepts the restricted lab launcher or a subset of ordinary foreground operations on awk, cat, cp, cut, git, grep, head, sha256sum, sort, stat, tail and wc. Shell built-ins and unsupported commands can be absent. Unlinked or incomplete evidence can be rejected. Unknown profiles and unsupported sequences may be unscored. A zero count cannot prove that no other file activity occurred. This is a batch tool.</p>
+<h2>Private VM workflow</h2>
+<p>From the dedicated lab deployment only, use these commands to retrain and check the exact recorded batches.</p>
+<pre><code class="language-text">python3 -B -S sp110.py train --train train --cal cal --out reviewed.json
+python3 -B -S sp110.py run --base . --out validation
+</code></pre>
+<p>Each of train, cal, test and later supplies raw/auth.log, raw/audit.log, raw/sessions.jsonl and execve.jsonl. The run checks each normalized observation against the packaged replay. The archive omits private source logs, original argument lists, terminal output and connection information. Files in examples/ are sanitized parser fixtures with illustrative arguments. Lab aliases, numeric IDs, session numbers, timestamps and structural operation sequences remain. The demonstration uses a pseudonymous boot identifier, so the development input digest differs from the private run while the model hash is identical.</p>
+<a href="#top">Back to contents ↑</a></article>
+<article id="pair"><h1>Two completed SSH sessions</h1>
+<p><strong>Question.</strong> Can a change in routine raise an alert even when the account, file contents, command count and byte check stay the same?</p>
+<h2>Walkthrough</h2>
+<ol>
+<li>Open <a href="Start.html">the comparison</a> and expand the operation list. Each session contains 11 operations. Both use a byte count at step 4.</li>
+<li>Open the <a href="Live/index.html">saved session explorer</a>. The first VM run is preserved in this package. Inspect SSH 10868, then SSH 10870. Compare the operation list, threshold and explanation.</li>
+<li>Reproduce the decisions in a fresh directory with the following command, run from the extracted project root.</li>
+</ol>
+<pre><code class="language-text">python -B -S sp110.py score --model Results/model.json --capture Live/capture.json --out pair-review
+</code></pre>
+<p>Open <code>pair-review/index.html</code>. The <code>--model</code> option selects the frozen per-account profiles. The <code>--capture</code> option selects two sequences derived from the guest logs. The <code>--out</code> option names a new directory. Use another name for a repeat. This command replays recorded data offline.</p>
+<h2>Observed change</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal session</th>
+<th>Controlled change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4, unchanged</td>
+<td>Measure byte count</td>
+<td>Measure byte count</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Compute a Git object ID</td>
+<td>Read the file</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Validate the record format with awk</td>
+<td>Count lines</td>
+</tr>
+</tbody></table></div>
+<p>For alice, three characteristic steps became one. Both sessions had zero local evidence. The contribution from the shortfall in characteristic activity increased from 0.6912 to 2.7000, crossing the threshold of 2.0449. Neither reading a file nor counting lines is inherently suspicious. These tasks were harmless. A reviewer would need context to interpret a real alert.</p>
+<p>The separate <a href="Results/index.html">primary test explorer</a> illustrates the other part of the score. Search for SSH 10470 under charlie. Two unusual operations in a six-step window contributed 2.800, and the shortfall contributed 1.087.</p>
+<h2>How the VM run was produced</h2>
+<p>On December 13, 2026, an authorized Windows operator ran a fixed pair of tasks under the same restricted Ubuntu account. A fresh pair of SSH sessions was used on each run. The controller checked the VM clock, SSH, logging services, audit rules and loss counter. It used short-lived access restricted to a fixed lab command and removed that authorization after each pair. It compared the command receipts with the parsed operations.</p>
+<p>The collector matched the account, UID, session number, source port and time range in one boot. It read the selected authentication and audit records in the guest, converted program arguments to operation categories and returned a reduced capture. An unprivileged VM process ran the scoring command. The host checked the output hashes and independently reproduced the two decisions. This workflow runs after logout and does not require a continuously running detector.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Completed SSH sessions</th>
+<th align="right">Authentication records</th>
+<th align="right">Commands</th>
+<th align="right">File events</th>
+<th>Outcomes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1, archived here</td>
+<td>10868 and 10870</td>
+<td align="right">6</td>
+<td align="right">22</td>
+<td align="right">20</td>
+<td>Normal, Alert</td>
+</tr>
+<tr>
+<td>2, repeat</td>
+<td>10873 and 10875</td>
+<td align="right">6</td>
+<td align="right">22</td>
+<td align="right">20</td>
+<td>Normal, Alert</td>
+</tr>
+</tbody></table></div>
+<p>The audit loss counter stayed at zero. All 44 commands exited successfully. There were no rejected sessions. These runs repeated a deliberately chosen pattern from archived sessions 10351 and 10308 with fresh session IDs. They illustrate the workflow, and contribute no new accuracy evidence. A recording of a live run should show the authorized VM operation and newly assigned IDs. The private VM launcher, login material and raw evidence are excluded from this package.</p>
+<p><a href="Live/capture.json">Reduced capture</a> · <a href="Live/decisions.csv">Decisions</a> · <a href="Live/operations.csv">Operations</a> · <a href="Live/report.json">Scored evidence</a></p>
+<a href="#top">Back to contents ↑</a></article>
+<article id="test"><h1>Evaluation and acceptance record</h1>
+<p><strong>Decision.</strong> Keep V3.4 as the demonstration candidate. Nine of ten predefined model checks passed. The remaining false-alert criterion stays open. The tests below distinguish software behavior, classifier performance and longer-term uncertainty.</p>
+<h2>Protocol</h2>
+<p>Four automated accounts executed real commands on a single Ubuntu VM. Each had 96 normal training sessions and 48 separate normal calibration sessions. Model configuration and thresholds were frozen before the new test observations. Neither labels nor the time taken by a user enter the score. The 384 held-out sessions contain 192 matched pairs of normal and changed tasks in two batches. Each changed task substitutes two benign operations. All three models scored the same observations.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th align="right">Sessions</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Training</td>
+<td align="right">384</td>
+<td>Learn the account profiles</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td align="right">192</td>
+<td>Set account-specific thresholds</td>
+</tr>
+<tr>
+<td>Initial test</td>
+<td align="right">192</td>
+<td>96 normal and 96 changed</td>
+</tr>
+<tr>
+<td>Later test</td>
+<td align="right">192</td>
+<td>96 normal and 96 changed with a routine variation</td>
+</tr>
+<tr>
+<td>Separate byte-count probe</td>
+<td align="right">128</td>
+<td>64 pairs differing in one option</td>
+</tr>
+<tr>
+<td>Two repeated demonstrations</td>
+<td align="right">4</td>
+<td>Illustrate a selected pair, excluded from evaluation</td>
+</tr>
+</tbody></table></div>
+<p>The first five rows total 1,088 actual SSH sessions and 10,804 executed commands. The portable replay uses 960 reduced observations, plus summary evidence from the separate 128-session probe. The two demonstrations were run later. Only the first pair is included as a reduced capture. The 1,152 primary predictions comprise three decisions per test session.</p>
+<h2>Results</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th align="right">False alerts / 192</th>
+<th align="right">Misses / 192</th>
+<th align="right">Balanced accuracy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frozen V3.3</td>
+<td align="right">104</td>
+<td align="right">23</td>
+<td align="right">66.93%</td>
+</tr>
+<tr>
+<td>Retrained V3.3</td>
+<td align="right">31</td>
+<td align="right">34</td>
+<td align="right">83.07%</td>
+</tr>
+<tr>
+<td>V3.4</td>
+<td align="right">15</td>
+<td align="right">21</td>
+<td align="right">90.625%</td>
+</tr>
+</tbody></table></div>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>V3.4 ground truth</th>
+<th align="right">Predicted normal</th>
+<th align="right">Predicted alert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Normal</td>
+<td align="right">177</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td>Controlled change</td>
+<td align="right">21</td>
+<td align="right">171</td>
+</tr>
+</tbody></table></div>
+<p>Precision was 91.94%, recall 89.06%, F1 90.48% and the false-alert rate 7.81%. Balanced accuracy averages sensitivity and specificity. In this evenly split test it also equals the fraction correctly classified. Precision on a population with fewer changes could be much lower.</p>
+<p><strong>Open criterion.</strong> At most 10% of normal sessions containing a byte count were allowed to alert. The observed 10/96 is 10.42%. The separate 64-pair experiment changed only the counting option. This flipped 37 decisions for frozen V3.3 and none for V3.4. Errors among sessions that include a byte check can have other causes. The separate experiment does not override the failed check.</p>
+<h2>Verification record</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expected</th>
+<th>Observed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Extract and normalize</td>
+<td>The fixture yields eight sessions with no retained argument vectors</td>
+<td>Direct parsing and scoped collection agree on all eight</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Rebuild from reduced data</td>
+<td>Same model and decisions</td>
+<td>The fitted model and all 1,152 comparison rows match the VM evaluation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Missing and invalid evidence</td>
+<td>Reject invalid input and keep missing evidence distinct</td>
+<td>Negative tests exercise missing users, invalid observations and unavailable evidence</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Protect existing files</td>
+<td>Refuse to overwrite previous outputs</td>
+<td>The overwrite test passes</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Demonstrate after logout</td>
+<td>Normal then Alert with the original threshold</td>
+<td>Same decisions twice with four distinct SSH IDs and no observed audit loss</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Compare normal sessions with a byte count</td>
+<td>At most 10% false alerts</td>
+<td>10.42%</td>
+<td>Open</td>
+</tr>
+</tbody></table></div>
+<p>To rerun software checks, use <code>python -B -S test_system.py</code> and <code>python -B -S verify_package.py</code> in the extracted folder. Passing software checks verifies the recorded failure as well as the successes. See <a href="Results/acceptance.html">all ten checks</a>, <a href="Results/predictions.csv">predictions</a> and <a href="diagnostics.json">diagnostics</a>.</p>
+<h2>Inspect the errors</h2>
+<p>In the <a href="Results/index.html">session explorer</a>, use the SSH number to locate these examples.</p>
+<ul>
+<li><strong>10305, false alert.</strong> A normal david task had no characteristic steps. Its 2.140 shortfall and 1.400 local evidence exceeded the 2.071 threshold.</li>
+<li><strong>10321, missed change.</strong> The bob session had no unusual local evidence. Its 2.700 shortfall alone was below the 3.253 threshold.</li>
+</ul>
+<h2>Stability and limits</h2>
+<p>The two primary batches span approximately 138 seconds on one date. The false-alert rate fell from 10.42% to 5.21% while the miss rate rose from 7.29% to 14.58%. An older 512-session confirmation set gave <strong>83.98%</strong> balanced accuracy for V3.4 versus <strong>85.35%</strong> for frozen V3.3. Eight fewer misses came with 15 extra false alerts. The separate two-date normal replay crossed New York midnight within just 8 minutes 51 seconds. Historical samples were known during design. See <a href="transfer.json">historical comparisons</a>.</p>
+<p>These observations support a controlled classroom demonstration. They do not establish long-term stability, performance on natural users, detection of real intrusions or real-time coverage. A stronger test would freeze this model and collect previously unseen, consented tasks over multiple well-separated days.</p>
+<h2>Figures for review</h2>
+<p><a href="docs/figures/system-architecture.png">Architecture</a> · <a href="docs/figures/data-flow.png">Data flow</a> · <a href="docs/screenshots/acceptance.png">Acceptance</a> · <a href="docs/screenshots/overview.png">Overview</a> · <a href="docs/screenshots/sessions.png">Test sessions</a> · <a href="docs/screenshots/later.png">Later batch</a> · <a href="docs/screenshots/live.png">VM pair</a></p>
+<a href="#top">Back to contents ↑</a></article>
+<article id="requirements"><h1>SP-110 | Requirements and evidence</h1>
+<p><strong>Behavior-Based Anomaly Detection in Linux User Activity Logs</strong><br>V3.4 candidate · December 13, 2026 · CS 4850</p>
+<p>This map separates the original project brief from the earlier team specification and the current implementation. The final report should explain the changes and identify who contributed each part. No instructor approval of the changes is assumed.</p>
+<h2>What the detector does</h2>
+<p>On one Ubuntu lab host, the detector groups authentication and audit evidence by completed SSH session. It learns which operations are common for each account. A score above that account&#39;s calibrated threshold requests human review. The system does not establish intent, block an account or monitor an open session continuously.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Project brief</th>
+<th>Evidence in this package</th>
+<th>Scope and remaining work</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Working host-based script or service</td>
+<td><code>sp110.py</code> exposes collection, training, scoring and replay. See the <a href="#run">run instructions</a>.</td>
+<td>A Python 3.11+ batch script. Replay works offline. Native collection needs authorized readable logs, matching audit rules and account mappings.</td>
+</tr>
+<tr>
+<td>Document collection, preprocessing and modeling</td>
+<td><code>ingest.py</code>, <code>engine.py</code>, <code>model34.py</code>, <a href="Results/model.json">fitted parameters</a> and <a href="Results/operations.csv">ordered operations</a></td>
+<td>Explain the data flow, identity joins, rejection paths, calibration and reviewed outputs in the report. Include an architecture diagram and a processing diagram.</td>
+</tr>
+<tr>
+<td>Profile normal behavior and flag unusual sessions</td>
+<td><code>model34.py</code> learns smoothed per-account operation frequencies and the distribution of characteristic activity. A six-operation window captures local changes.</td>
+<td>Order matters. Speed, login hour and filenames do not enter the score. Model development used controlled changes within training data to select settings. Final fitting and threshold calibration used separate normal sessions.</td>
+</tr>
+<tr>
+<td>Demonstrate a controlled change and the resulting alert</td>
+<td><a href="Live/index.html">SSH demonstration evidence</a> and <a href="Results/index.html">session explorer</a></td>
+<td>For the presentation, show a normal task and controlled task in the VM, close each session, run detection and display the verdict, score, threshold and explanation. A saved page alone cannot demonstrate the live sequence.</td>
+</tr>
+<tr>
+<td>Real-time scoring in the project guide</td>
+<td>Explicit analysis after logout. The offline explorer shows scored sessions.</td>
+<td>Partial coverage. There is no automatic log tailing, mid-session decision or measured real-time guarantee. Confirm the accepted timing with the instructor. The brief lists a dashboard or real-time terminal alerts as optional.</td>
+</tr>
+<tr>
+<td>Evaluate errors, alert burden and limitations</td>
+<td><a href="Results/acceptance.html">Model acceptance</a>, <a href="Results/predictions.csv">predictions</a> and <a href="Results/decisions.csv">decisions</a></td>
+<td>Include both false positives and false negatives. A false alert rate per normal session estimates review burden in this test. No operational alerts-per-day or analyst fatigue study was conducted.</td>
+</tr>
+<tr>
+<td>Written report and demonstration</td>
+<td>Reproducible results and examples are provided here.</td>
+<td>The final report, narrated recording and public project website are separate course deliverables.</td>
+</tr>
+</tbody></table></div>
+<h2>Changes from the earlier specification</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Earlier source</th>
+<th>V3.4 evidence</th>
+<th>Reporting decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SRS §3.1 and §3.3, read and structure Linux logs</td>
+<td>SSH acceptance and PAM open/close records are linked to audit session, original user ID and command events. File event counts are retained for review.</td>
+<td>Explain the single-host, single-boot scope and the required log coverage. The detector does not depend on shell history.</td>
+</tr>
+<tr>
+<td>SRS §3.2, authentication failures, sudo, logins, commands and time of day</td>
+<td>The scoring input is an ordered sequence of supported program operations. Login metadata and timestamps support alignment and review.</td>
+<td>Changed scope. Failed login bursts, sudo frequency, time of day and file-event counts are outside this scoring model. No claim of detection for those cases.</td>
+</tr>
+<tr>
+<td>SRS §3.4, Isolation Forest</td>
+<td>Earlier prototypes used Isolation Forest. The original project brief gives it as an example. V3.4 uses a learned statistical profile and calibrated threshold.</td>
+<td>This specific SRS requirement changed. Retain the earlier implementation as historical evidence. Confirm the revised scope before claiming conformance. The V3.3 comparisons below are profile comparisons.</td>
+</tr>
+<tr>
+<td>SRS §3.5 through §3.7, review, simulated activity and reruns</td>
+<td>The explorer shows session, account, threshold and local evidence. Replay uses saved observations. The native workflow accepts new complete records.</td>
+<td>Demonstrate a correct decision and an error. Check rejected and unscored observations separately. An unknown profile must not count as a normal prediction.</td>
+</tr>
+<tr>
+<td>SRS §4 and §5, privacy, capacity, usability, repeatability and interfaces</td>
+<td>Offline CLI and HTML with local files. <code>test_system.py</code> checks data integrity, calibration, missing evidence, repeatability and overwrite protection.</td>
+<td>Validate data permissions and minimize identifying metadata before sharing. No production capacity, memory ceiling, accessibility or usability guarantee has been established.</td>
+</tr>
+<tr>
+<td>SDD and development prototype</td>
+<td>An earlier prototype scored four counts from 38 five-minute windows. The separate combined extractor proposed 12 numerical features. V3.4 scores one completed session at a time.</td>
+<td>Distinguish the old data contracts from the current operation sequence. The six-step window is within one session and has no fixed duration.</td>
+</tr>
+<tr>
+<td>Earlier test plan and report, TC-01 through TC-07</td>
+<td>Those cases covered the extraction and Isolation Forest prototypes. Current checks are in <code>test_system.py</code> and <a href="Results/summary.json">acceptance results</a>.</td>
+<td>Preserve the earlier results as history. Give the final tests their own expected outcomes, observed outcomes and open issues.</td>
+</tr>
+</tbody></table></div>
+<h2>Evaluation evidence for the report</h2>
+<p>Four scripted accounts on one Ubuntu VM produced 384 normal training sessions and 192 separate normal calibration sessions. Each account had 48 calibration scores. Its threshold is the 44th ordered score. Equality produces no alert. Two subsequent test batches used 192 matched pairs in total. Each pair contains one normal task and one task with two benign operation substitutions. All three models scored the same 384 sessions, yielding 1,152 predictions.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th align="right">TP</th>
+<th align="right">FP</th>
+<th align="right">TN</th>
+<th align="right">FN</th>
+<th align="right">Balanced accuracy</th>
+<th align="right">False alerts among 96 normal byte-count sessions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V3.3 frozen</td>
+<td align="right">169</td>
+<td align="right">104</td>
+<td align="right">88</td>
+<td align="right">23</td>
+<td align="right">66.93%</td>
+<td align="right">81</td>
+</tr>
+<tr>
+<td>V3.3 retrained on the new data</td>
+<td align="right">158</td>
+<td align="right">31</td>
+<td align="right">161</td>
+<td align="right">34</td>
+<td align="right">83.07%</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>V3.4</td>
+<td align="right">171</td>
+<td align="right">15</td>
+<td align="right">177</td>
+<td align="right">21</td>
+<td align="right">90.625%</td>
+<td align="right">10</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Review burden.</strong> V3.4 flagged 15 of 192 normal sessions (7.81%) and missed 21 of 192 controlled changes (10.94%). Precision was 91.94%, recall 89.06% and F1 90.48%. Half the test sessions contained controlled changes, so precision may differ substantially in deployment.</li>
+<li><strong>Open criterion.</strong> Nine of ten internal checks passed. The normal byte-count subset had 10 false alerts in 96 sessions (10.42%), above the 10% target. In a separate 64-pair diagnostic, switching only <code>wc -l</code> to <code>wc -c</code> changed zero V3.4 scores or decisions. The diagnostic cannot replace the failed check. Internal checks do not determine a course grade or completion percentage.</li>
+<li><strong>Transfer limits.</strong> The two test batches ran within minutes. In an earlier 512-session replay, V3.4 made 15 more false alerts and missed eight fewer changes than frozen V3.3. See <a href="transfer.json">historical transfer</a>. No long-term, multi-host or natural-user generalization has been demonstrated.</li>
+<li><strong>Coverage limits.</strong> The parser recognizes selected operations on 12 utilities. Commands outside that set and shell built-ins may be absent. Incomplete evidence can be rejected. An empty result does not prove inactivity. The scenarios model changes of routine. They provide no direct evidence of intrusion detection.</li>
+</ul>
+<p>For a concise walkthrough in the session explorer, compare normal session <code>10300</code>, detected change <code>10308</code>, false alert <code>10305</code> and missed change <code>10321</code>. Keep these archived examples distinct from any newly collected demonstration.</p>
+<a href="#top">Back to contents ↑</a></article>
+<article id="inventory"><h1>Software inventory</h1>
+<p><strong>Eight application components in ten Python files</strong> contain <strong>1,610 source lines</strong> across 1,782 physical lines. Two additional Python files test the application and verify the distribution. Including these gives 1,733 source lines in 1,922 physical lines. The separate Windows launcher has 11 nonblank lines.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>File</th>
+<th align="right">Physical lines</th>
+<th align="right">Source lines</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entry point and workflow</td>
+<td><a href="sp110.py">sp110.py</a></td>
+<td align="right">137</td>
+<td align="right">129</td>
+</tr>
+<tr>
+<td>Log ingestion and identity matching</td>
+<td><a href="ingest.py">ingest.py</a></td>
+<td align="right">427</td>
+<td align="right">363</td>
+</tr>
+<tr>
+<td>Operation encoding</td>
+<td><a href="behavior33.py">behavior33.py</a>, <a href="detail33.py">detail33.py</a></td>
+<td align="right">130</td>
+<td align="right">109</td>
+</tr>
+<tr>
+<td>Validation and output</td>
+<td><a href="engine.py">engine.py</a></td>
+<td align="right">183</td>
+<td align="right">166</td>
+</tr>
+<tr>
+<td>Per-account profile and detection</td>
+<td><a href="model34.py">model34.py</a></td>
+<td align="right">92</td>
+<td align="right">80</td>
+</tr>
+<tr>
+<td>Evaluation and stability</td>
+<td><a href="evaluate34.py">evaluate34.py</a>, <a href="stability.py">stability.py</a></td>
+<td align="right">236</td>
+<td align="right">199</td>
+</tr>
+<tr>
+<td>Session dashboard</td>
+<td><a href="dashboard.py">dashboard.py</a></td>
+<td align="right">305</td>
+<td align="right">298</td>
+</tr>
+<tr>
+<td>Model acceptance page</td>
+<td><a href="acceptance.py">acceptance.py</a></td>
+<td align="right">272</td>
+<td align="right">266</td>
+</tr>
+<tr>
+<td>Software tests</td>
+<td><a href="test_system.py">test_system.py</a></td>
+<td align="right">90</td>
+<td align="right">86</td>
+</tr>
+<tr>
+<td>Release verification</td>
+<td><a href="verify_package.py">verify_package.py</a></td>
+<td align="right">50</td>
+<td align="right">37</td>
+</tr>
+</tbody></table></div>
+<p>Physical counts use splitlines. The source count includes lines covered by Python tokens, excluding blank lines, comment-only lines and module, function and class docstrings. Embedded markup, styles and JavaScript in template strings count once. The total excludes screenshots, generated pages, data, documents, historical releases, private VM orchestration and external dependencies. It measures the application distribution and does not attribute authorship by line.</p>
+<h2>Runtime and tools</h2>
+<ul>
+<li><strong>Offline replay</strong> uses Python 3.11 or later and its standard library. A local browser displays HTML, CSS and JavaScript. Windows Command Prompt is optional. No database or third-party model runtime is needed.</li>
+<li><strong>VM experiment</strong> used an Ubuntu guest with Python 3.12, OpenSSH, PAM, rsyslog and Linux Audit (auditd). The Windows controller used Paramiko for the private SSH and SFTP connections. The demonstration task invokes tail, head, cat, wc, git, cut, stat and awk on lab materials.</li>
+<li><strong>Verification</strong> uses unittest, SHA-256 and a separate browser check with Node.js, Playwright and Google Chrome. Browser automation and the VM controller are outside the offline package.</li>
+</ul>
+<a href="#top">Back to contents ↑</a></article>
+<article id="hours"><h1>Project effort and scope</h1><p>The original written project plan estimated 310 team hours. The task schedule allocated 239 hours across requirements, design, development and reporting. Neither figure measures actual hours worked.</p><p>The shared project covered Linux data collection, preprocessing and an initial model. The individual V3.4 implementation adds session profiles, a controlled evaluation and an interactive replay. The original schedule did not budget this work separately.</p></article>
+<article id="figures"><h1>SP-110 · V3.4 figures</h1>
+<p>Use the 16∶9 PNGs for slides or video and the SVGs for scalable print. Both figures work offline.</p>
+<h2>Figure 1 · System architecture</h2>
+<p><a href="docs/figures/system-architecture.png">PNG</a> · <a href="docs/figures/system-architecture.svg">SVG</a></p>
+<p>The Windows controller repeats a selected pair of benign tasks under the lab account <code>alice</code>. The Ubuntu VM reads scoped authentication and audit records after both SSH sessions close. The log reader has permission to access protected files. It discards literal arguments from the normalized observations in memory. The controller verifies the capture and returns it to the VM with the frozen model for scoring as an ordinary user. Windows verifies the results and opens the local HTML report.</p>
+<p>The live demonstration reuses two known tasks and contributes no new evaluation cases. The separate offline replay rebuilds profiles from saved observations and reproduces the evaluation. Both paths use batch processing. Neither performs continuous monitoring or automated enforcement.</p>
+<h2>Figure 2 · Data flow and worked example</h2>
+<p><a href="docs/figures/data-flow.png">PNG</a> · <a href="docs/figures/data-flow.svg">SVG</a></p>
+<p>The four scripted accounts contribute 384 normal training sessions and 192 separate normal calibration sessions. After freezing the profiles and cutoffs, the evaluation uses 192 pairs across two batches. Each pair consists of one routine task and one benign task with two changed operations.</p>
+<p>The example comes from <code>Results/report.json</code>, session 10470 for <code>charlie</code>. Steps 4 and 7 each contribute 1.400 within the strongest six-step window. The shortfall in familiar activity adds 1.087, producing a score of 3.887. The score exceeds this account&#39;s cutoff of 2.487, so the session receives an alert for review. Equality at the cutoff yields a normal verdict. Values are rounded for display.</p>
+<p>Scores use ordered operation types and account profiles. Timestamps and file event counts help establish session coverage and stay outside the score. The example illustrates a controlled change. It does not establish malicious intent or performance on human users.</p>
+<a href="#top">Back to contents ↑</a></article></main></body></html>

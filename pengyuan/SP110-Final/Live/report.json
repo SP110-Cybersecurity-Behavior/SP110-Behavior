@@ -1,0 +1,144 @@
+{
+  "generated_utc": "2026-12-13T13:31:46+00:00",
+  "metrics": null,
+  "mode": "Log replay",
+  "model_hash": "0c7c8565fa53174c7f34a14cf97d7bf12115c736f2d14ac57d1eb25c7ae3e87e",
+  "quality": {
+    "auth": 6,
+    "commands": 22,
+    "files": 20,
+    "incomplete_logins": 0,
+    "issues": [],
+    "rejected": 0,
+    "sessions": 2,
+    "unused_logins": 0
+  },
+  "sessions": [
+    {
+      "deficit": 0.6912436398597567,
+      "familiar_steps": 3,
+      "file_events": 10,
+      "id": "fd0ccbb5b27a0516fc",
+      "label": null,
+      "local_score": 0,
+      "operations": [
+        "tail",
+        "head",
+        "cat.read",
+        "wc.bytes",
+        "git.object",
+        "cut.fields.1",
+        "tail",
+        "stat.metadata",
+        "awk.validate",
+        "wc.lines",
+        "cut.fields.3"
+      ],
+      "programs": [
+        "tail",
+        "head",
+        "cat",
+        "wc",
+        "git",
+        "cut",
+        "tail",
+        "stat",
+        "awk",
+        "wc",
+        "cut"
+      ],
+      "reason": "At or below threshold. Local evidence 0.000, familiar activity shortfall 0.691. Observed 3 characteristic steps.",
+      "scenario": null,
+      "score": 0.69124363986,
+      "session": 10868,
+      "signals": [],
+      "started_utc": "2026-12-13T13:31:44.508000000Z",
+      "threshold": 2.044913296958,
+      "user": "alice",
+      "verdict": "Normal",
+      "window": [
+        1,
+        6
+      ]
+    },
+    {
+      "deficit": 2.7,
+      "familiar_steps": 1,
+      "file_events": 10,
+      "id": "7832bba1c1b6111130",
+      "label": null,
+      "local_score": 0,
+      "operations": [
+        "tail",
+        "head",
+        "cat.read",
+        "wc.bytes",
+        "cat.read",
+        "cut.fields.1",
+        "tail",
+        "stat.metadata",
+        "wc.lines",
+        "wc.lines",
+        "cut.fields.3"
+      ],
+      "programs": [
+        "tail",
+        "head",
+        "cat",
+        "wc",
+        "cat",
+        "cut",
+        "tail",
+        "stat",
+        "wc",
+        "wc",
+        "cut"
+      ],
+      "reason": "Above threshold. Local evidence 0.000, familiar activity shortfall 2.700. Observed 1 characteristic steps.",
+      "scenario": null,
+      "score": 2.7,
+      "session": 10870,
+      "signals": [],
+      "started_utc": "2026-12-13T13:31:44.919000000Z",
+      "threshold": 2.044913296958,
+      "user": "alice",
+      "verdict": "Alert",
+      "window": [
+        1,
+        6
+      ]
+    }
+  ],
+  "stability": null,
+  "training": {
+    "accounts": {
+      "alice": {
+        "cal_flags": 3,
+        "cal_n": 48,
+        "threshold": 2.044913296958,
+        "train_n": 96
+      },
+      "bob": {
+        "cal_flags": 3,
+        "cal_n": 48,
+        "threshold": 3.252980842256,
+        "train_n": 96
+      },
+      "charlie": {
+        "cal_flags": 3,
+        "cal_n": 48,
+        "threshold": 2.486673633665,
+        "train_n": 96
+      },
+      "david": {
+        "cal_flags": 1,
+        "cal_n": 48,
+        "threshold": 2.071462623813,
+        "train_n": 96
+      }
+    },
+    "cal_n": 192,
+    "train_n": 384
+  },
+  "version": "V3.4"
+}

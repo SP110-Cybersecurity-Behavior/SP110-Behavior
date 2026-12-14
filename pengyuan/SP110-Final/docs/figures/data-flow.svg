@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+<title id="title">From Linux logs to a session score</title><desc id="description">One observation per completed SSH session. Session matching and structural encoding precede model fitting, calibration and independent tests. A held-out session for charlie illustrates the two leading operations in a six-step window and the penalty for missing familiar activity.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="36" width="6" height="20" rx="2" fill="#006f69" stroke="none" stroke-width="1.5"/>
+<text x="72" y="53" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#006f69" text-anchor="start" letter-spacing="1.85" data-max="1400">SP-110   /   V3.4</text>
+<text x="1546" y="53" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#496374" text-anchor="end" letter-spacing="1.9" data-max="640">DATA FLOW    /    02</text>
+<text x="50" y="118" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="50" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="1490">From Linux logs to a session score</text>
+<text x="52" y="179" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#006f69" text-anchor="start" letter-spacing="1.85" data-max="1400">01    BUILD ONE OBSERVATION PER CLOSED SSH SESSION</text>
+<path d="M706 172H1547" fill="none" stroke="#cddee5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(52 208) scale(1.0625)">
+<path d="M6 3h13l7 7v19H6zM19 3v8h7M11 16h10M11 21h10M11 26h6" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="98" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="302">Read both logs</text>
+<text x="52" y="275" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">auth.log records SSH logins.</text>
+<text x="52" y="305" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">audit.log records program</text>
+<text x="52" y="335" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">and file activity.</text>
+<path d="M367 226H399" fill="none" stroke="#006f69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M405 226 l-16 -8 v16 Z" fill="#006f69"/>
+<g transform="translate(432 208) scale(1.0625)">
+<path d="M4 7h4c8 0 7 17 15 17h5M4 24h4c8 0 7-17 15-17h5M23 2l5 5-5 5M23 19l5 5-5 5" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="478" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="302">Match the records</text>
+<text x="432" y="275" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">Link the UID, session, UTC</text>
+<text x="432" y="305" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">interval and process tree.</text>
+<text x="432" y="335" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">Reject ambiguous matches.</text>
+<path d="M747 226H779" fill="none" stroke="#006f69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M785 226 l-16 -8 v16 Z" fill="#006f69"/>
+<g transform="translate(810 208) scale(1.0625)">
+<path d="M10 6L2 16l8 10M22 6l8 10-8 10M19 4l-6 24" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="856" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="302">Encode operations</text>
+<text x="810" y="275" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">Convert arguments to action</text>
+<text x="810" y="305" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">types, then discard literals.</text>
+<text x="810" y="335" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">Preserve execution order.</text>
+<path d="M1125 226H1157" fill="none" stroke="#006f69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1163 226 l-16 -8 v16 Z" fill="#006f69"/>
+<g transform="translate(1193 208) scale(1.0625)">
+<path d="M4 4h24v24H4zM4 12h24M4 20h24M12 4v24" fill="none" stroke="#006f69" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1239" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="#122f45" text-anchor="start" letter-spacing="0" data-max="302">Check coverage</text>
+<text x="1193" y="275" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">Skip scoring if the account</text>
+<text x="1193" y="305" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">is unknown or no operation</text>
+<text x="1193" y="335" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="23" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="349">matches the training data.</text>
+<text x="52" y="393" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#006f69" text-anchor="start" letter-spacing="1.85" data-max="1400">02    KEEP THE THREE DATASETS SEPARATE</text>
+<text x="1546" y="393" font-family="Segoe UI, Arial, sans-serif" font-weight="500" font-size="22" fill="#496374" text-anchor="end" letter-spacing="0" data-max="740">Four scripted accounts on one Ubuntu VM</text>
+<path d="M545 386H1088" fill="none" stroke="#cddee5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="52" y="413" width="1496" height="146" rx="12" fill="#edf3fa" stroke="none" stroke-width="1.5"/>
+<rect x="1066" y="413" width="482" height="146" rx="12" fill="#e8f6f2" stroke="none" stroke-width="1.5"/>
+<rect x="1066" y="413" width="24" height="146" rx="0" fill="#e8f6f2" stroke="none" stroke-width="1.5"/>
+<text x="79" y="444" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#214e83" text-anchor="start" letter-spacing="1.6" data-max="404">TRAINING</text>
+<text x="79" y="480" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="29" fill="#122e46" text-anchor="start" letter-spacing="0" data-max="412">384 normal sessions</text>
+<text x="79" y="513" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="412">Learn operation frequencies</text>
+<text x="79" y="543" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="412">from 96 sessions per account.</text>
+<text x="544" y="444" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#214e83" text-anchor="start" letter-spacing="1.6" data-max="404">CALIBRATION</text>
+<text x="544" y="480" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="29" fill="#122e46" text-anchor="start" letter-spacing="0" data-max="412">192 normal sessions</text>
+<text x="544" y="513" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="412">Set each cutoff to the 44th of</text>
+<text x="544" y="543" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="412">48 scores in ascending order.</text>
+<text x="1100" y="444" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#006f69" text-anchor="start" letter-spacing="1.6" data-max="404">INDEPENDENT TEST</text>
+<text x="1100" y="480" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="29" fill="#122e46" text-anchor="start" letter-spacing="0" data-max="412">384 held-out sessions</text>
+<text x="1100" y="513" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="412">Score two batches of 96 pairs.</text>
+<text x="1100" y="543" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#354e61" text-anchor="start" letter-spacing="0" data-max="412">Add labels after scoring.</text>
+<path d="M448 480H505" fill="none" stroke="#214e83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M511 480 l-16 -8 v16 Z" fill="#214e83"/>
+<g transform="translate(985 440) scale(1.125)">
+<path d="M5 14h22v15H5zM9 14V9a7 7 0 0 1 14 0v5M16 20v4" fill="none" stroke="#214e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M957 488H1043" fill="none" stroke="#214e83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1049 488 l-16 -8 v16 Z" fill="#214e83"/>
+<text x="1002" y="524" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#214e83" text-anchor="middle" letter-spacing="0" data-max="103">Freeze</text>
+<rect x="52" y="585" width="1496" height="279" rx="14" fill="#122e46" stroke="none" stroke-width="1.5"/>
+<text x="79" y="624" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19" fill="#67e1c9" text-anchor="start" letter-spacing="1.85" data-max="600">03    EXAMPLE FROM THE TEST SET</text>
+<text x="1521" y="624" font-family="Segoe UI, Arial, sans-serif" font-weight="500" font-size="22" fill="#ffffff" text-anchor="end" letter-spacing="0" data-max="720">charlie   /   Session 10470   /   Controlled change</text>
+<rect x="79" y="662" width="184" height="51" rx="7" fill="#1b3d55" stroke="none" stroke-width="1.5"/>
+<text x="171" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="171">cut.fields.3</text>
+<rect x="272" y="662" width="139" height="51" rx="7" fill="#28586c" stroke="none" stroke-width="1.5"/>
+<text x="341.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="126">cat.read</text>
+<rect x="420" y="662" width="139" height="51" rx="7" fill="#28586c" stroke="none" stroke-width="1.5"/>
+<text x="489.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="126">cat.read</text>
+<rect x="568" y="662" width="177" height="51" rx="7" fill="#ffc56b" stroke="none" stroke-width="1.5"/>
+<text x="656.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="700" font-size="21" fill="#122e46" text-anchor="middle" letter-spacing="0" data-max="164">sort.text.2</text>
+<rect x="754" y="662" width="169" height="51" rx="7" fill="#28586c" stroke="none" stroke-width="1.5"/>
+<text x="838.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="156">awk.filter</text>
+<rect x="932" y="662" width="251" height="51" rx="7" fill="#28586c" stroke="none" stroke-width="1.5"/>
+<text x="1057.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="238">grep.count.literal</text>
+<rect x="1192" y="662" width="217" height="51" rx="7" fill="#ffc56b" stroke="none" stroke-width="1.5"/>
+<text x="1300.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="700" font-size="21" fill="#122e46" text-anchor="middle" letter-spacing="0" data-max="204">awk.aggregate</text>
+<rect x="1418" y="662" width="103" height="51" rx="7" fill="#1b3d55" stroke="none" stroke-width="1.5"/>
+<text x="1469.5" y="695" font-family="Consolas, Liberation Mono, monospace" font-weight="400" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="90">tail</text>
+<path d="M272 718v10H1409v-10" fill="none" stroke="#67e1c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="840.5" y="755" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="21" fill="#67e1c9" text-anchor="middle" letter-spacing="0" data-max="1110">Highest-scoring six-step window   ·   Top two contributions highlighted</text>
+<text x="197" y="806" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="36" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="196">2.800</text>
+<text x="197" y="839" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d4e6ef" text-anchor="middle" letter-spacing="0" data-max="280">Top two weights</text>
+<text x="537" y="806" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="36" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="196">1.087</text>
+<text x="537" y="839" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d4e6ef" text-anchor="middle" letter-spacing="0" data-max="309">Familiar activity shortfall</text>
+<text x="877" y="806" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="36" fill="#ffc56b" text-anchor="middle" letter-spacing="0" data-max="196">3.887</text>
+<text x="877" y="839" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d4e6ef" text-anchor="middle" letter-spacing="0" data-max="280">Session score</text>
+<text x="1193" y="806" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="36" fill="#ffffff" text-anchor="middle" letter-spacing="0" data-max="196">2.487</text>
+<text x="1193" y="839" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="21" fill="#d4e6ef" text-anchor="middle" letter-spacing="0" data-max="280">Account cutoff</text>
+<text x="336" y="809" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="37" fill="#67e1c9" text-anchor="middle" letter-spacing="0" data-max="50">+</text>
+<text x="738" y="809" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="37" fill="#67e1c9" text-anchor="middle" letter-spacing="0" data-max="50">=</text>
+<text x="1035" y="809" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="37" fill="#67e1c9" text-anchor="middle" letter-spacing="0" data-max="50">&gt;</text>
+<rect x="1351" y="778" width="168" height="58" rx="9" fill="#ffc56b" stroke="none" stroke-width="1.5"/>
+<text x="1435" y="817" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="31" fill="#122e46" text-anchor="middle" letter-spacing="0" data-max="146">Alert</text>
+</svg>

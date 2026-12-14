@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SP-110 · Linux activity detection</title>
+  <meta name="description" content="Compare two real SSH sessions from a controlled Ubuntu experiment. Explore the decisions, final report and source code for the V3.4 session study.">
+  <link rel="stylesheet" href="project.css">
+  <script src="replay.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="frame mast">
+    <a href="../index.html" class="brand" aria-label="Kennesaw State University · Team project home"><img src="../ksu-logo2.png" alt="Kennesaw State University" width="473" height="106"></a>
+    <div class="course"><b>CS 4850</b><span>Senior Project &nbsp; / &nbsp; Fall 2026</span></div>
+    <nav aria-label="Team links"><a href="../index.html">Team website</a><a href="https://github.com/SP110-Cybersecurity-Behavior/SP110-Behavior">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main class="frame">
+  <div class="feature">
+    <section class="intro">
+      <div class="eyebrow"><i></i> SP-110</div>
+      <h1>Behavior-Based Anomaly Detection in Linux User Activity Logs</h1>
+      <p class="author">SSH session study <span>V3.4</span></p>
+      <p class="lede">Can two small changes make a familiar routine stand out? This model learns how each account works and flags unusual SSH sessions for review.</p>
+      <div class="actions">
+        <a class="button" href="SP110-LinuxBehavior-FinalReport.pdf">Final report <small>PDF</small></a>
+        <a class="button secondary" href="SP110-Final/Start.html">Explore demo <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="code"><a href="https://github.com/SP110-Cybersecurity-Behavior/SP110-Behavior/tree/main/pengyuan/SP110-Final">Source on GitHub <span aria-hidden="true">↗</span></a><a href="SP110-LinuxBehavior-SourceCode.zip" download>Download ZIP <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="lab" aria-labelledby="replay-title">
+      <div class="row"><div class="tiny">SSH session replay</div><div class="shell">alice · Ubuntu</div></div>
+      <h2 id="replay-title">Two changes to the same routine</h2>
+      <div class="rail" role="group" aria-label="Choose a recorded session">
+        <button type="button" aria-pressed="false" data-index="0">Routine</button><button type="button" aria-pressed="true" data-index="1">Changed</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true" id="summary">
+        <div class="row score"><div><strong id="value">2.7000</strong> <span>score</span></div><b id="status">Alert</b></div>
+        <div class="axis"><div class="bar"><div id="fill"></div></div><span class="cut">2.0449 cutoff</span></div>
+        <div class="diff"><span>05</span><p id="five">Read file contents</p><span>09</span><p id="nine">Count lines</p></div>
+        <p id="explain">Two familiar checks are missing. The score exceeds this account’s cutoff.</p>
+      </div>
+      <a class="all" href="SP110-Final/Live/index.html">Inspect both recorded sessions <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+  <section class="results" aria-labelledby="test-title">
+    <div class="sample"><h2 id="test-title">384 test sessions</h2><span>4 scripted accounts · 1 Ubuntu VM</span></div>
+    <div><b>171 <em>/ 192</em></b><span>Changes detected</span></div>
+    <div><b>15 <em>/ 192</em></b><span>False alerts on normal tasks</span></div>
+    <div><b>90.625%</b><span>Balanced accuracy</span></div>
+    <a href="SP110-Final/Results/acceptance.html">9 of 10 checks passed <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="frame">
+  <div class="members" aria-label="Project team members">
+    <a href="https://github.com/SP110-Cybersecurity-Behavior/SP110-Behavior/blob/main/CONTRIBUTIONS.md" class="credits">Contributors</a>
+    <span class="member"><img class="avatar" src="../najii-cox.png" alt="" width="48" height="48"><span class="person"><strong>Najii Cox</strong><span>Data collection and documentation</span></span></span>
+    <span class="member"><img class="avatar" src="../jia-liu.png" alt="" width="48" height="48"><span class="person"><strong>Jia Liu</strong><span>Model training and documentation</span></span></span>
+    <span class="member"><img class="avatar" src="../pengyuan-sun.png" alt="" width="48" height="48"><span class="person"><strong>Pengyuan Sun</strong><span>Linux activity logs and data processing</span></span></span>
+  </div>
+  <div class="film"><a href="https://youtu.be/WqUmsWKMFu8">▶ &nbsp; Five-minute study video</a><span>Presented by Jia Liu</span></div>
+</footer>
+</body>
+</html>

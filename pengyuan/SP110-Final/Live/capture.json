@@ -1,0 +1,85 @@
+{
+  "quality": {
+    "auth": 6,
+    "commands": 22,
+    "files": 20,
+    "incomplete_logins": 0,
+    "issues": [],
+    "rejected": 0,
+    "sessions": 2,
+    "unused_logins": 0
+  },
+  "rows": [
+    {
+      "boot": "slice-ff0824a035890ccc24",
+      "file_events": 10,
+      "id": "fd0ccbb5b27a0516fc",
+      "operations": [
+        "tail",
+        "head",
+        "cat.read",
+        "wc.bytes",
+        "git.object",
+        "cut.fields.1",
+        "tail",
+        "stat.metadata",
+        "awk.validate",
+        "wc.lines",
+        "cut.fields.3"
+      ],
+      "programs": [
+        "tail",
+        "head",
+        "cat",
+        "wc",
+        "git",
+        "cut",
+        "tail",
+        "stat",
+        "awk",
+        "wc",
+        "cut"
+      ],
+      "session": 10868,
+      "started_utc": "2026-12-13T13:31:44.508000000Z",
+      "uid": 1003,
+      "user": "alice"
+    },
+    {
+      "boot": "slice-ff0824a035890ccc24",
+      "file_events": 10,
+      "id": "7832bba1c1b6111130",
+      "operations": [
+        "tail",
+        "head",
+        "cat.read",
+        "wc.bytes",
+        "cat.read",
+        "cut.fields.1",
+        "tail",
+        "stat.metadata",
+        "wc.lines",
+        "wc.lines",
+        "cut.fields.3"
+      ],
+      "programs": [
+        "tail",
+        "head",
+        "cat",
+        "wc",
+        "cat",
+        "cut",
+        "tail",
+        "stat",
+        "wc",
+        "wc",
+        "cut"
+      ],
+      "session": 10870,
+      "started_utc": "2026-12-13T13:31:44.919000000Z",
+      "uid": 1003,
+      "user": "alice"
+    }
+  ],
+  "schema": "sp110.capture.1"
+}

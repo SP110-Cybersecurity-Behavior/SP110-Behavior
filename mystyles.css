@@ -53,16 +53,17 @@ main { padding: 22px 28px 16px; }
 .project-id { margin: 0 0 5px; font-weight: bold; }
 h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 1.95rem); line-height: 1.15; }
 h2 { margin: 20px 0 8px; font-size: 1.2rem; }
-.team { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .team li { text-align: center; }
 .team img {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 92px;
+  height: 92px;
   margin: 0 auto 5px;
   object-fit: cover;
   border: 1px solid #dedada;
 }
+.team li span { display: block; max-width: 175px; margin: 3px auto; color: #3c504c; font-size: 13px; line-height: 1.3; }
 .team strong { font-size: .95rem; }
 footer {
   padding: 10px 20px;
@@ -76,7 +77,26 @@ footer {
   nav, main { padding: 14px 16px; }
   nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   nav li + li { margin-top: 0; }
-  .team { gap: 12px; }
-  .team img { width: 82px; height: 82px; }
+  .team { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .team img { max-width:100%; }
+  .team img { width: 60px; height: 60px; }
+  .team li span { font-size: 11px; }
+  .logo { max-width: 210px; }
+  header { padding: 10px; } header p { font-size: 12px; }
+  nav a { font-size: 13px; padding: 3px 0; } nav p { margin-bottom: 4px; }
+  main p { font-size: 14px; line-height: 1.35; }
+  main h2 { margin-top: 10px; }
   .team strong { font-size: .8rem; }
+}
+@media (max-width: 365px) {
+  header p { margin-top: 5px; }
+  nav, main { padding: 9px 12px; }
+  nav ul { gap: 1px 10px; }
+  nav p { font-size: 14px; }
+  nav a { font-size: 12px; }
+  h1 { font-size: 20px; }
+  main p { font-size: 13px; }
+  h1 + p { margin: 9px 0; }
+  .team strong { font-size: 12px; }
+  .team img { width: 52px; height: 52px; }
 }

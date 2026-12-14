@@ -1,0 +1,221 @@
+{
+  "accounts": {
+    "alice": 1003,
+    "bob": 1004,
+    "charlie": 1005,
+    "david": 1006
+  },
+  "cutoff_utc": "2026-12-13T07:14:21.082663508Z",
+  "development_sha256": "3a2df25fe777a50f2e2da54d55c95d33b60078166e8ab4a32de16ad56e9ecf29",
+  "model": {
+    "cap": 1.4,
+    "span": 6,
+    "strength": 0.9,
+    "table": {
+      "alice": {
+        "counts": {
+          "awk.aggregate": 6,
+          "awk.validate": 80,
+          "cat.numbered": 7,
+          "cat.read": 45,
+          "cp": 4,
+          "cut.fields.1": 55,
+          "cut.fields.2": 5,
+          "cut.fields.3": 50,
+          "cut.fields.4": 2,
+          "git.object": 57,
+          "grep.count.pattern": 63,
+          "grep.locate": 5,
+          "head": 46,
+          "sha256sum": 59,
+          "sort.numeric.3": 4,
+          "sort.text.4": 9,
+          "stat.metadata": 75,
+          "stat.size": 57,
+          "tail": 50,
+          "wc.bytes": 48,
+          "wc.lines": 51,
+          "wc.words": 42
+        },
+        "distinctive": [
+          "awk.validate",
+          "cut.fields.1",
+          "git.object",
+          "grep.count.pattern",
+          "sha256sum"
+        ],
+        "histogram": [
+          0,
+          0,
+          9,
+          35,
+          43,
+          9
+        ],
+        "n": 96
+      },
+      "bob": {
+        "counts": {
+          "awk.aggregate": 85,
+          "awk.validate": 3,
+          "cat.numbered": 5,
+          "cat.read": 51,
+          "cp": 2,
+          "cut.fields.2": 54,
+          "cut.fields.2,3": 53,
+          "cut.fields.3": 79,
+          "cut.fields.4": 4,
+          "git.object": 7,
+          "grep.locate": 6,
+          "head": 47,
+          "sha256sum": 2,
+          "sort.numeric.3": 45,
+          "sort.text.2": 34,
+          "sort.text.4": 4,
+          "stat.metadata": 53,
+          "stat.size": 49,
+          "tail": 54,
+          "wc.bytes": 48,
+          "wc.lines": 52,
+          "wc.words": 52
+        },
+        "distinctive": [
+          "awk.aggregate",
+          "cut.fields.2",
+          "cut.fields.2,3",
+          "sort.numeric.3",
+          "sort.text.2"
+        ],
+        "histogram": [
+          0,
+          0,
+          11,
+          43,
+          28,
+          14
+        ],
+        "n": 96
+      },
+      "charlie": {
+        "counts": {
+          "awk.aggregate": 1,
+          "awk.filter": 42,
+          "awk.validate": 4,
+          "cat.numbered": 4,
+          "cat.read": 54,
+          "cp": 7,
+          "cut.fields.2": 6,
+          "cut.fields.2,4": 49,
+          "cut.fields.3": 53,
+          "cut.fields.4": 50,
+          "git.object": 3,
+          "grep.count.literal": 45,
+          "grep.locate": 55,
+          "head": 56,
+          "sha256sum": 4,
+          "sort.numeric.3": 10,
+          "sort.text.4": 51,
+          "stat.metadata": 58,
+          "stat.size": 51,
+          "tail": 81,
+          "wc.bytes": 48,
+          "wc.lines": 52,
+          "wc.words": 46
+        },
+        "distinctive": [
+          "awk.filter",
+          "cut.fields.2,4",
+          "cut.fields.4",
+          "grep.count.literal",
+          "grep.locate",
+          "sort.text.4"
+        ],
+        "histogram": [
+          0,
+          4,
+          24,
+          34,
+          32,
+          2
+        ],
+        "n": 96
+      },
+      "david": {
+        "counts": {
+          "awk.aggregate": 9,
+          "awk.validate": 6,
+          "cat.numbered": 55,
+          "cat.read": 70,
+          "cp": 52,
+          "cut.fields.2": 6,
+          "cut.fields.3": 53,
+          "cut.fields.4": 1,
+          "git.object": 4,
+          "grep.locate": 5,
+          "head": 84,
+          "head.first": 45,
+          "sha256sum": 3,
+          "sort.numeric.3": 6,
+          "sort.text.4": 7,
+          "stat.metadata": 49,
+          "stat.size": 49,
+          "tail": 52,
+          "wc.bytes": 48,
+          "wc.lines": 66,
+          "wc.words": 81
+        },
+        "distinctive": [
+          "cat.numbered",
+          "cp",
+          "head.first"
+        ],
+        "histogram": [
+          8,
+          37,
+          38,
+          13
+        ],
+        "n": 96
+      }
+    },
+    "thresholds": {
+      "alice": 2.044913296958,
+      "bob": 3.252980842256,
+      "charlie": 2.486673633665,
+      "david": 2.071462623813
+    },
+    "version": "3.4"
+  },
+  "model_hash": "0c7c8565fa53174c7f34a14cf97d7bf12115c736f2d14ac57d1eb25c7ae3e87e",
+  "schema": "sp110.profile.34",
+  "training": {
+    "accounts": {
+      "alice": {
+        "cal_flags": 3,
+        "cal_n": 48,
+        "threshold": 2.044913296958,
+        "train_n": 96
+      },
+      "bob": {
+        "cal_flags": 3,
+        "cal_n": 48,
+        "threshold": 3.252980842256,
+        "train_n": 96
+      },
+      "charlie": {
+        "cal_flags": 3,
+        "cal_n": 48,
+        "threshold": 2.486673633665,
+        "train_n": 96
+      },
+      "david": {
+        "cal_flags": 1,
+        "cal_n": 48,
+        "threshold": 2.071462623813,
+        "train_n": 96
+      }
+    },
+    "cal_n": 192,
+    "train_n": 384
+  }
+}
